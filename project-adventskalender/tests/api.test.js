@@ -81,6 +81,18 @@ test('isValidQuestion rejects incomplete text and speedclick data', () => {
 		}),
 		false,
 	);
+	assert.equal(
+		isValidQuestion({
+			day: 2,
+			type: 'speedclick',
+			mode: 'collect',
+			question: 'q',
+			reward: 'r',
+			targetCount: 13,
+			timeLimitSeconds: 15,
+		}),
+		false,
+	);
 });
 
 test('shipped question data has the agreed type mix', () => {

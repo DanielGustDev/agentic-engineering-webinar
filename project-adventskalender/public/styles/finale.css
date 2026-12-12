@@ -66,6 +66,7 @@
 	border-radius: 22px;
 	background: rgba(7, 26, 36, 0.78);
 	text-align: center;
+	visibility: hidden;
 	opacity: 0;
 	pointer-events: none;
 	transform: translateX(-50%) translateY(14px);
@@ -74,6 +75,7 @@
 }
 
 .finale__scene.is-complete .finale__message {
+	visibility: visible;
 	opacity: 1;
 	pointer-events: auto;
 	transform: translateX(-50%) translateY(0);
@@ -199,6 +201,7 @@
 	}
 
 	.finale__message {
+		visibility: visible;
 		opacity: 1;
 		pointer-events: auto;
 		transform: translateX(-50%);

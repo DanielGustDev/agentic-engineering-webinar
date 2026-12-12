@@ -1,12 +1,13 @@
 /**
  * Global configuration for Grummels Adventskalender.
- * @type {Readonly<{storageKey: string, totalDays: number, questionsUrl: string, DATE_LOCK_ENABLED: boolean}>}
+ * @type {Readonly<{storageKey: string, totalDays: number, questionsUrl: string, DATE_LOCK_ENABLED: boolean, collectBoardCells: number}>}
  */
 export const CONFIG = Object.freeze({
 	storageKey: 'adventskalender.v1',
 	totalDays: 24,
 	questionsUrl: '/questions',
 	DATE_LOCK_ENABLED: false,
+	collectBoardCells: 12,
 });
 
 /**

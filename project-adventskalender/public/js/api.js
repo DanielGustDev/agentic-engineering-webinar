@@ -62,7 +62,11 @@ function hasValidText(question) {
 function hasValidSpeedclick(question) {
 	const timerValid = Number.isInteger(question.timeLimitSeconds) && question.timeLimitSeconds > 0;
 	if (question.mode === 'collect') {
-		return timerValid && Number.isInteger(question.targetCount) && question.targetCount > 0;
+		const targetValid =
+			Number.isInteger(question.targetCount) &&
+			question.targetCount > 0 &&
+			question.targetCount <= CONFIG.collectBoardCells;
+		return timerValid && targetValid;
 	}
 	if (question.mode === 'order') {
 		return timerValid && Array.isArray(question.sequence) && question.sequence.length >= 2;

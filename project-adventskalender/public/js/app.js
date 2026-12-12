@@ -212,7 +212,9 @@ function focusDoor(day) {
 	if (clicked && !clicked.disabled) return clicked.focus();
 	const current = refs.calendar.querySelector('.door--current');
 	if (current) return current.focus();
-	refs.reset.focus();
+	if (!refs.lockNote.classList.contains('is-hidden')) return refs.lockNote.focus();
+	if (!refs.finaleButton.classList.contains('is-hidden')) return refs.finaleButton.focus();
+	refs.calendar.focus();
 }
 
 /**
@@ -250,8 +252,17 @@ function handleReplay() {
 	state = resetProgress(state);
 	saveState(state);
 	render();
-	setStatus('Ein neuer Advent beginnt. Türchen 1 wartet auf dich.');
+	setStatus(`Ein neuer Advent beginnt. ${getStartMessage()}`);
 	requestAnimationFrame(() => focusDoor(1));
+}
+
+/**
+ * Returns the reset suffix, respecting the date lock.
+ * @returns {string} Message suffix.
+ */
+function getStartMessage() {
+	const lock = buildLockMessage(1);
+	return lock || 'Türchen 1 wartet auf dich.';
 }
 
 /**
@@ -303,7 +314,7 @@ function handleReset() {
 	state = resetProgress(state);
 	saveState(state);
 	render();
-	setStatus('Der Fortschritt wurde zurückgesetzt. Türchen 1 wartet auf dich.');
+	setStatus(`Der Fortschritt wurde zurückgesetzt. ${getStartMessage()}`);
 }
 
 /**
@@ -355,6 +366,7 @@ function wireControls() {
 async function init() {
 	createSnow(refs.snow);
 	state = normalizeState(loadState(), CONFIG.totalDays);
+	saveState(state);
 	updateSoundButton();
 	updateProgress();
 	wireControls();

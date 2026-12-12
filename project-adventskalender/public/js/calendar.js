@@ -83,7 +83,10 @@ function createDoor(door, onSelect) {
 	button.setAttribute('aria-label', `Türchen ${door.day} – ${STATUS_LABELS[door.status]}`);
 	if (door.status === 'open') button.setAttribute('aria-current', 'true');
 	button.append(...createDoorContent(door));
-	if (!button.disabled) button.addEventListener('click', () => onSelect(door.day));
+	if (!button.disabled) {
+		button.addEventListener('click', () => onSelect(door.day));
+		button.addEventListener('animationend', () => button.classList.remove('is-opening'));
+	}
 	return button;
 }
 

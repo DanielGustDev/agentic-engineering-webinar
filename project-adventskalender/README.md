@@ -1,7 +1,7 @@
 # Grummels Adventskalender
 
 Digitaler Adventskalender mit 24 Türchen. Hinter jedem Türchen wartet eine weihnachtliche
-Multiple-Choice-Aufgabe; gelöste Türchen schalten das nächste frei.
+Aufgabe; gelöste Türchen schalten das nächste frei.
 
 ## Starten
 

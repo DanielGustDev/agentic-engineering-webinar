@@ -17,3 +17,6 @@
   Tastaturbedienung und „Nochmal versuchen" eingebaut.
 - Festliches Finale nach Türchen 24: krummer Baum, leuchtende Kugeln, Schnee und die
   davonschleichende Grummel-Silhouette mit vollem Sack.
+- Code-Review-Findings aus Epic 2 behoben: stabile Türchen-Reihenfolge ab dem ersten Laden,
+  sicherer Fokus nach datumsgesperrten Türchen, validierte Sammelziele und robustere
+  Screenreader-Texte.

@@ -1,8 +1,9 @@
+import { CONFIG } from './config.js';
 import { createElement } from './dom.js';
 import { shuffle } from './shuffle.js';
 
 /** Number of cells in the collect board. */
-const COLLECT_CELLS = 12;
+const COLLECT_CELLS = CONFIG.collectBoardCells;
 
 /**
  * Builds the strip that shows the required order.
@@ -81,9 +82,10 @@ function createCollectCell(index, filled, context) {
 	const cell = createElement('div', 'speedclick__cell');
 	if (!filled) return cell;
 	const emoji = context.question.itemEmoji ?? '❄️';
+	const name = emoji === '❄️' ? 'Schneeflocke' : 'Sammelobjekt';
 	const button = createElement('button', 'speedclick__target', emoji);
 	button.type = 'button';
-	button.setAttribute('aria-label', `Schneeflocke ${index + 1}`);
+	button.setAttribute('aria-label', `${name} ${index + 1}`);
 	button.addEventListener('click', () => collectTarget(button, context));
 	cell.append(button);
 	return cell;
@@ -164,11 +166,11 @@ function buildOrderBoard(context) {
 }
 
 /**
- * Starts the countdown; calls onTimeout once when it reaches zero.
- * @param {number} seconds Time limit.
- * @param {Object} view View with timer element.
+ * Advances the countdown by one second and fires the timeout.
+ * @param {{interval: number|null, remaining: number, stopped: boolean}} state Timer state.
+ * @param {{timer: HTMLParagraphElement}} view View with timer element.
  * @param {Function} onTimeout Timeout callback.
- * @returns {{stop: Function}} Timer controls.
+ * @returns {void}
  */
 function tickTimer(state, view, onTimeout) {
 	state.remaining -= 1;
