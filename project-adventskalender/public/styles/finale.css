@@ -171,6 +171,15 @@
 	}
 }
 
+@keyframes sneak-away-small {
+	from {
+		transform: translateX(0) translateY(0) rotate(0);
+	}
+	to {
+		transform: translateX(12px) translateY(-2px) rotate(-1deg);
+	}
+}
+
 @media (max-width: 620px) {
 	.finale__tree {
 		align-self: start;
@@ -184,6 +193,7 @@
 		bottom: 34%;
 		width: 42vw;
 		opacity: 0.95;
+		animation-name: sneak-away-small;
 	}
 
 	.finale__message {
