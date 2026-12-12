@@ -1,0 +1,129 @@
+.text-answer {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.text-answer__label {
+	font-size: 0.9rem;
+	font-weight: 800;
+}
+
+.text-answer__input {
+	width: 100%;
+	padding: 12px 14px;
+	border: 3px solid var(--ink);
+	border-radius: 14px;
+	background: #fffdf7;
+	color: var(--ink);
+	font-size: 1rem;
+}
+
+.text-answer__input:focus-visible {
+	outline: 3px solid var(--red-deep);
+	outline-offset: 2px;
+}
+
+.text-answer .button {
+	align-self: flex-start;
+}
+
+.question-hint {
+	padding: 10px 12px;
+	border-left: 4px solid var(--gold);
+	border-radius: 8px;
+	background: #f4ead4;
+	font-size: 0.9rem;
+}
+
+.speedclick {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.speedclick__timer {
+	color: var(--red-deep);
+	font-weight: 800;
+}
+
+.speedclick__status {
+	min-height: 1.2em;
+	color: var(--green-deep);
+	font-size: 0.9rem;
+	font-weight: 700;
+}
+
+.speedclick__sequence {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 12px;
+	border: 2px dashed rgba(16, 35, 31, 0.35);
+	border-radius: 12px;
+	background: #fffdf7;
+}
+
+.speedclick__sequence-item {
+	font-size: 1.6rem;
+	line-height: 1;
+}
+
+.speedclick__board {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 8px;
+}
+
+.speedclick__cell {
+	min-height: 56px;
+	border-radius: 12px;
+	background: rgba(16, 35, 31, 0.06);
+}
+
+.speedclick__target {
+	width: 100%;
+	min-height: 56px;
+	border: 3px solid var(--ink);
+	border-radius: 12px;
+	background: linear-gradient(180deg, #fffdf7, #f4ead4);
+	font-size: 1.6rem;
+	cursor: pointer;
+	box-shadow: 0 4px 0 rgba(16, 35, 31, 0.25);
+	transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.speedclick__target:hover:not(:disabled) {
+	background: #f4ead4;
+	transform: translateY(-2px);
+}
+
+.speedclick__target:active:not(:disabled) {
+	transform: translateY(1px);
+}
+
+.speedclick__target.is-caught,
+.speedclick__target.is-done {
+	background: linear-gradient(180deg, #a6e06a, var(--green));
+	opacity: 0.65;
+}
+
+.speedclick__target--symbol {
+	font-size: 1.8rem;
+}
+
+.speedclick__retry {
+	align-self: flex-start;
+}
+
+@media (max-width: 620px) {
+	.speedclick__board {
+		gap: 6px;
+	}
+
+	.speedclick__target,
+	.speedclick__cell {
+		min-height: 52px;
+	}
+}

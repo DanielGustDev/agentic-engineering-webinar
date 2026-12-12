@@ -1,4 +1,4 @@
-import { CONFIG } from './config.js';
+import { CONFIG, isDateLockEnabled } from './config.js';
 import { fetchQuestions } from './api.js';
 import { loadState, saveState } from './storage.js';
 import {
@@ -6,12 +6,15 @@ import {
 	createInitialState,
 	getCurrentDay,
 	getDoorStatus,
+	getUnlockedDayLimit,
+	isPlayable,
 	markSolved,
 	normalizeState,
 	resetProgress,
 	toggleSound,
 } from './game-state.js';
 import { renderCalendar } from './calendar.js';
+import { createFinale } from './finale.js';
 import { createQuestionDialog } from './question-dialog.js';
 import { playCorrectSound, playDoorSound, playWrongSound } from './sound.js';
 import { createSnow } from './snow.js';
@@ -23,20 +26,29 @@ const refs = {
 	error: document.querySelector('#error-screen'),
 	retry: document.querySelector('#retry-button'),
 	status: document.querySelector('#status'),
+	lockNote: document.querySelector('#lock-note'),
 	progressText: document.querySelector('#progress-text'),
 	progressTrack: document.querySelector('#progress-track'),
 	progressFill: document.querySelector('#progress-fill'),
 	soundToggle: document.querySelector('#sound-toggle'),
 	soundIcon: document.querySelector('#sound-icon'),
 	reset: document.querySelector('#reset-button'),
+	finaleButton: document.querySelector('#finale-button'),
 	dialog: document.querySelector('#question-dialog'),
+	finaleDialog: document.querySelector('#finale-dialog'),
 	snow: document.querySelector('#snow'),
 };
 
 let state = createInitialState(CONFIG.totalDays);
 let questionsByDay = new Map();
 let isOpening = false;
+let pendingFinale = false;
+const dateLockEnabled = isDateLockEnabled();
 const dialog = createQuestionDialog(refs.dialog);
+const finale = createFinale(refs.finaleDialog, {
+	onReplay: handleReplay,
+	onClose: focusAfterFinale,
+});
 
 /**
  * Writes an announcement into the polite live region.
@@ -83,12 +95,45 @@ function showError() {
  * @returns {import('./calendar.js').DoorModel[]} Door models.
  */
 function buildDoorModels(currentDay) {
-	const showHint = countSolved(state) === 0;
+	const options = getDateOptions();
+	const showHint = countSolved(state) === 0 && isPlayable(currentDay, options);
 	return state.order.map((day) => ({
 		day,
-		status: getDoorStatus(day, state),
+		status: getDoorStatus(day, state, options),
 		showHint: showHint && day === currentDay,
 	}));
+}
+
+/**
+ * Returns the date-lock context for the current moment.
+ * @returns {{totalDays: number, dateLockEnabled: boolean, now: Date}} Options.
+ */
+function getDateOptions() {
+	return { totalDays: CONFIG.totalDays, dateLockEnabled, now: new Date() };
+}
+
+/**
+ * Shows or hides the persistent date-lock note.
+ * @returns {void}
+ */
+function updateLockNote() {
+	const current = getCurrentDay(state, CONFIG.totalDays);
+	const note = buildLockMessage(current);
+	refs.lockNote.textContent = note;
+	refs.lockNote.classList.toggle('is-hidden', !note);
+}
+
+/**
+ * Builds the date-lock message for the current state.
+ * @param {number} current First unsolved day.
+ * @returns {string} Message or empty string.
+ */
+function buildLockMessage(current) {
+	if (!dateLockEnabled || current === 0) return '';
+	const limit = getUnlockedDayLimit(new Date());
+	if (limit === 0) return 'Der Kalender öffnet am 1. Dezember.';
+	if (current > limit) return `Türchen ${current} öffnet am ${current}. Dezember.`;
+	return '';
 }
 
 /**
@@ -123,6 +168,8 @@ function render() {
 	renderCalendar(refs.calendar, buildDoorModels(currentDay), handleDoorSelect);
 	updateProgress();
 	updateSoundButton();
+	updateLockNote();
+	refs.finaleButton.classList.toggle('is-hidden', countSolved(state) < CONFIG.totalDays);
 }
 
 /**
@@ -131,11 +178,13 @@ function render() {
  * @returns {void}
  */
 function announceProgress(day) {
-	const currentDay = getCurrentDay(state, CONFIG.totalDays);
+	const current = getCurrentDay(state, CONFIG.totalDays);
+	if (current === 0) return setStatus('Alle 24 Türchen sind gelöst! Frohe Weihnachten!');
+	const limit = dateLockEnabled ? getUnlockedDayLimit(new Date()) : CONFIG.totalDays;
 	const message =
-		currentDay === 0
-			? 'Alle 24 Türchen sind gelöst! Frohe Weihnachten!'
-			: `Türchen ${day} gelöst! Türchen ${currentDay} wartet.`;
+		current > limit
+			? `Türchen ${day} gelöst! Türchen ${current} öffnet am ${current}. Dezember.`
+			: `Türchen ${day} gelöst! Türchen ${current} wartet.`;
 	setStatus(message);
 }
 
@@ -148,6 +197,7 @@ function solveDoor(day) {
 	state = markSolved(state, day);
 	saveState(state);
 	playCorrectSound(state.soundEnabled);
+	pendingFinale = day === CONFIG.totalDays && countSolved(state) === CONFIG.totalDays;
 	render();
 	announceProgress(day);
 }
@@ -174,8 +224,42 @@ function openQuestion(question) {
 	dialog.open(question, {
 		onCorrect: (solved) => solveDoor(solved.day),
 		onWrong: () => playWrongSound(state.soundEnabled),
-		onClose: () => focusDoor(question.day),
+		onClose: () => handleQuestionClose(question.day),
 	});
+}
+
+/**
+ * Moves focus or opens the finale after the question dialog closes.
+ * @param {number} day Door that was open.
+ * @returns {void}
+ */
+function handleQuestionClose(day) {
+	if (pendingFinale) {
+		pendingFinale = false;
+		finale.open();
+		return;
+	}
+	focusDoor(day);
+}
+
+/**
+ * Resets the game after the finale and starts again at door 1.
+ * @returns {void}
+ */
+function handleReplay() {
+	state = resetProgress(state);
+	saveState(state);
+	render();
+	setStatus('Ein neuer Advent beginnt. Türchen 1 wartet auf dich.');
+	requestAnimationFrame(() => focusDoor(1));
+}
+
+/**
+ * Returns focus to the finale button when the finale is closed.
+ * @returns {void}
+ */
+function focusAfterFinale() {
+	if (countSolved(state) === CONFIG.totalDays) refs.finaleButton.focus();
 }
 
 /**
@@ -261,6 +345,7 @@ function wireControls() {
 	refs.soundToggle.addEventListener('click', handleSoundToggle);
 	refs.reset.addEventListener('click', handleReset);
 	refs.retry.addEventListener('click', loadQuestions);
+	refs.finaleButton.addEventListener('click', () => finale.open());
 }
 
 /**

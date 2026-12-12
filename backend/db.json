@@ -18,10 +18,10 @@
 		},
 		{
 			"day": 3,
-			"type": "mc",
+			"type": "text",
 			"question": "Wer bringt in Österreich traditionell die Geschenke?",
-			"options": ["Weihnachtsmann", "Christkind", "Nikolo", "Krampus"],
-			"correctIndex": 1,
+			"acceptedAnswers": ["Christkind", "Christkindl"],
+			"hint": "Es beginnt mit C und ist ein Wort.",
 			"reward": "🎁 Das Christkind war fleißig!"
 		},
 		{
@@ -34,10 +34,10 @@
 		},
 		{
 			"day": 5,
-			"type": "mc",
+			"type": "text",
 			"question": "Welches Lied wurde 1818 in Oberndorf bei Salzburg uraufgeführt?",
-			"options": ["O Tannenbaum", "Stille Nacht", "Ihr Kinderlein kommet", "Es ist ein Ros entsprungen"],
-			"correctIndex": 1,
+			"acceptedAnswers": ["Stille Nacht", "Stille Nacht, heilige Nacht"],
+			"hint": "Zwei Wörter – das erste beginnt mit S.",
 			"reward": "🎶 Eine stille, feine Melodie!"
 		},
 		{
@@ -50,10 +50,10 @@
 		},
 		{
 			"day": 7,
-			"type": "mc",
-			"question": "Was ist ein Krampus?",
-			"options": ["Ein Weihnachtsengel", "Der Begleiter des Nikolaus", "Ein Rentier", "Ein Lebkuchen"],
-			"correctIndex": 1,
+			"type": "text",
+			"question": "Wie heißt der Begleiter des Nikolaus, der mit Ruten und Ketten unterwegs ist?",
+			"acceptedAnswers": ["Krampus", "Kramperl"],
+			"hint": "Es beginnt mit K und ist der Begleiter des Nikolaus.",
 			"reward": "👹 Gruselig, aber nur im Spaß!"
 		},
 		{
@@ -74,18 +74,18 @@
 		},
 		{
 			"day": 10,
-			"type": "mc",
-			"question": "Welches Gebäck ist typisch österreichisch zu Weihnachten?",
-			"options": ["Vanillekipferl", "Croissant", "Brezel", "Muffin"],
-			"correctIndex": 0,
+			"type": "text",
+			"question": "Welches österreichische Weihnachtsgebäck hat die Form eines Halbmonds?",
+			"acceptedAnswers": ["Vanillekipferl", "Kipferl", "Vanille Kipferl"],
+			"hint": "Es beginnt mit V und hat die Form eines Halbmonds.",
 			"reward": "🍪 Kipferl schmecken nach Advent!"
 		},
 		{
 			"day": 11,
-			"type": "mc",
+			"type": "text",
 			"question": "Wie heißt der Hund des Grinch?",
-			"options": ["Max", "Buddy", "Rex", "Frosty"],
-			"correctIndex": 0,
+			"acceptedAnswers": ["Max"],
+			"hint": "Drei Buchstaben – ein Hundenamen.",
 			"reward": "🐕 Max wedelt vor Freude!"
 		},
 		{
@@ -106,10 +106,10 @@
 		},
 		{
 			"day": 14,
-			"type": "mc",
+			"type": "text",
 			"question": "Wie heißt der Heilige, der am 6. Dezember kommt?",
-			"options": ["Nikolaus", "Martin", "Stefan", "Josef"],
-			"correctIndex": 0,
+			"acceptedAnswers": ["Nikolaus", "Nikolo", "Sankt Nikolaus", "St. Nikolaus"],
+			"hint": "Es beginnt mit N und ist ein Heiliger.",
 			"reward": "🧦 Hoffentlich war der Stiefel geputzt!"
 		},
 		{
@@ -122,11 +122,13 @@
 		},
 		{
 			"day": 16,
-			"type": "mc",
-			"question": "Welches Getränk trinkt man auf österreichischen Weihnachtsmärkten klassisch?",
-			"options": ["Eistee", "Glühwein", "Limonade", "Kaffee"],
-			"correctIndex": 1,
-			"reward": "☕ Prost, aber mit Vorsicht!"
+			"type": "speedclick",
+			"mode": "collect",
+			"question": "Fange 8 Schneeflocken in 15 Sekunden!",
+			"targetCount": 8,
+			"timeLimitSeconds": 15,
+			"itemEmoji": "❄️",
+			"reward": "❄️ Alle Flocken gefangen – eiskalt!"
 		},
 		{
 			"day": 17,
@@ -154,10 +156,10 @@
 		},
 		{
 			"day": 20,
-			"type": "mc",
+			"type": "text",
 			"question": "Welches Gewürz gehört klassisch in Lebkuchen?",
-			"options": ["Zimt", "Paprika", "Kurkuma", "Chili"],
-			"correctIndex": 0,
+			"acceptedAnswers": ["Zimt", "Zimtpulver"],
+			"hint": "Vier Buchstaben – ein Gewürz.",
 			"reward": "🍯 Duft von Zimt und Honig!"
 		},
 		{
@@ -170,18 +172,19 @@
 		},
 		{
 			"day": 22,
-			"type": "mc",
+			"type": "text",
 			"question": "Was putzen Kinder in Österreich für den Nikolo?",
-			"options": ["die Schuhe", "das Fenster", "den Tisch", "das Auto"],
-			"correctIndex": 0,
+			"acceptedAnswers": ["die Schuhe", "Schuhe", "Stiefel"],
+			"hint": "Es ist das, was man morgens anzieht – Mehrzahl.",
 			"reward": "👞 Frisch geputzte Schuhe!"
 		},
 		{
 			"day": 23,
-			"type": "mc",
-			"question": "Welches Tier zieht den Schlitten des Weihnachtsmanns?",
-			"options": ["Pferde", "Rentiere", "Hunde", "Hasen"],
-			"correctIndex": 1,
+			"type": "speedclick",
+			"mode": "order",
+			"question": "Klicke die sechs Weihnachtssymbole in der eingeblendeten Reihenfolge an!",
+			"sequence": ["🎁", "⭐", "🔔", "🕯️", "🍪", "🦌"],
+			"timeLimitSeconds": 20,
 			"reward": "🦌 Rudolph leuchtet den Weg!"
 		},
 		{

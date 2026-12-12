@@ -71,14 +71,39 @@ export function getCurrentDay(state, totalDays = 24) {
 }
 
 /**
+ * Returns how many doors the real-world date unlocks this year (0–24).
+ * Only December unlocks doors; before and after the season nothing new opens.
+ * @param {Date} [now=new Date()] Current date.
+ * @returns {number} Highest playable day according to the calendar date.
+ */
+export function getUnlockedDayLimit(now = new Date()) {
+	if (now.getMonth() !== 11) return 0;
+	return Math.min(now.getDate(), 24);
+}
+
+/**
+ * Checks whether a day is allowed by the date lock.
+ * @param {number} day Door number.
+ * @param {{dateLockEnabled?: boolean, now?: Date}} [options] Date lock options.
+ * @returns {boolean} True when the door may be played today.
+ */
+export function isPlayable(day, options = {}) {
+	if (!options.dateLockEnabled) return true;
+	return day <= getUnlockedDayLimit(options.now);
+}
+
+/**
  * Returns the visual status of a door.
  * @param {number} day Door number.
  * @param {GameState} state Current state.
+ * @param {{totalDays?: number, dateLockEnabled?: boolean, now?: Date}} [options] Context options.
  * @returns {'solved'|'open'|'locked'} Door status.
  */
-export function getDoorStatus(day, state) {
+export function getDoorStatus(day, state, options = {}) {
 	if (state.solvedDays.includes(day)) return 'solved';
-	return day === getCurrentDay(state) ? 'open' : 'locked';
+	const current = getCurrentDay(state, options.totalDays ?? 24);
+	if (day !== current) return 'locked';
+	return isPlayable(day, options) ? 'open' : 'locked';
 }
 
 /**

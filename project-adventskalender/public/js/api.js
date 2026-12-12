@@ -1,18 +1,32 @@
 import { CONFIG } from './config.js';
 
 /**
- * @typedef {Object} Question
+ * @typedef {Object} BaseQuestion
  * @property {number} day Door number (1–24).
- * @property {'mc'} type Question type.
+ * @property {'mc'|'text'|'speedclick'} type Question type.
  * @property {string} question Question text.
- * @property {string[]} options Answer options.
- * @property {number} correctIndex Index of the correct option.
  * @property {string} reward Reward shown after solving.
  */
 
 /**
- * Checks the option-related fields of a question.
- * @param {Question} question Question to validate.
+ * @typedef {BaseQuestion & {type: 'mc', options: string[], correctIndex: number}} McQuestion
+ */
+
+/**
+ * @typedef {BaseQuestion & {type: 'text', acceptedAnswers: string[], hint: string}} TextQuestion
+ */
+
+/**
+ * @typedef {BaseQuestion & {type: 'speedclick', mode: 'collect'|'order', timeLimitSeconds: number, targetCount?: number, sequence?: string[], itemEmoji?: string}} SpeedclickQuestion
+ */
+
+/**
+ * @typedef {McQuestion|TextQuestion|SpeedclickQuestion} Question
+ */
+
+/**
+ * Checks the option-related fields of a multiple-choice question.
+ * @param {McQuestion} question Question to validate.
  * @returns {boolean} True when options and correctIndex are valid.
  */
 function hasValidOptions(question) {
@@ -28,7 +42,48 @@ function hasValidOptions(question) {
 }
 
 /**
- * Validates a single question object.
+ * Checks the fields of a free-text question.
+ * @param {TextQuestion} question Question to validate.
+ * @returns {boolean} True when answers and hint are valid.
+ */
+function hasValidText(question) {
+	const answersValid =
+		Array.isArray(question.acceptedAnswers) &&
+		question.acceptedAnswers.length >= 1 &&
+		question.acceptedAnswers.every((answer) => typeof answer === 'string');
+	return answersValid && typeof question.hint === 'string';
+}
+
+/**
+ * Checks the fields of a speedclick question.
+ * @param {SpeedclickQuestion} question Question to validate.
+ * @returns {boolean} True when mode, timer and targets are valid.
+ */
+function hasValidSpeedclick(question) {
+	const timerValid = Number.isInteger(question.timeLimitSeconds) && question.timeLimitSeconds > 0;
+	if (question.mode === 'collect') {
+		return timerValid && Number.isInteger(question.targetCount) && question.targetCount > 0;
+	}
+	if (question.mode === 'order') {
+		return timerValid && Array.isArray(question.sequence) && question.sequence.length >= 2;
+	}
+	return false;
+}
+
+/**
+ * Dispatches validation to the type-specific checker.
+ * @param {Question} question Question to validate.
+ * @returns {boolean} True when the type-specific fields are valid.
+ */
+function hasValidType(question) {
+	if (question.type === 'mc') return hasValidOptions(question);
+	if (question.type === 'text') return hasValidText(question);
+	if (question.type === 'speedclick') return hasValidSpeedclick(question);
+	return false;
+}
+
+/**
+ * Validates a single question object without throwing.
  * @param {unknown} question Candidate question.
  * @returns {boolean} True when the question is complete and valid.
  */
@@ -38,10 +93,10 @@ export function isValidQuestion(question) {
 		Number.isInteger(question.day) &&
 		question.day >= 1 &&
 		question.day <= CONFIG.totalDays &&
-		question.type === 'mc' &&
+		typeof question.type === 'string' &&
 		typeof question.question === 'string' &&
 		typeof question.reward === 'string';
-	return baseValid && hasValidOptions(question);
+	return baseValid && hasValidType(question);
 }
 
 /**

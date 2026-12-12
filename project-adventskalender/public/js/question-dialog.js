@@ -1,3 +1,6 @@
+import { createSpeedclickQuestion } from './speedclick-question.js';
+import { createTextQuestion } from './text-question.js';
+
 /** @type {{dialog: HTMLDialogElement, refs: Object, current: Object|null}|null} */
 let controller = null;
 
@@ -60,7 +63,7 @@ function createOption(text, index) {
 
 /**
  * Renders the multiple-choice options.
- * @param {import('./api.js').Question} question Question to render.
+ * @param {import('./api.js').McQuestion} question Question to render.
  * @returns {void}
  */
 function renderOptions(question) {
@@ -71,7 +74,60 @@ function renderOptions(question) {
 }
 
 /**
- * Disables all answer buttons after a correct answer.
+ * Renders the free-text view.
+ * @param {import('./api.js').TextQuestion} question Question to render.
+ * @returns {void}
+ */
+function renderText(question) {
+	const view = createTextQuestion(question, currentHandlers());
+	controller.refs.body.append(view.element);
+	requestAnimationFrame(view.focus);
+}
+
+/**
+ * Renders the speedclick view.
+ * @param {import('./api.js').SpeedclickQuestion} question Question to render.
+ * @returns {void}
+ */
+function renderSpeedclick(question) {
+	const view = createSpeedclickQuestion(question, currentHandlers());
+	controller.current.cleanup = view.cleanup;
+	controller.refs.body.append(view.element);
+	requestAnimationFrame(view.focus);
+}
+
+/**
+ * Renders the view that belongs to the question type.
+ * @param {import('./api.js').Question} question Question to render.
+ * @returns {void}
+ */
+function renderQuestion(question) {
+	stopCurrentActivity();
+	controller.refs.body.replaceChildren();
+	if (question.type === 'mc') renderOptions(question);
+	if (question.type === 'text') renderText(question);
+	if (question.type === 'speedclick') renderSpeedclick(question);
+}
+
+/**
+ * Returns the callbacks passed to type-specific views.
+ * @returns {{onSolve: Function, onWrong: Function, onRetry: Function}} Callbacks.
+ */
+function currentHandlers() {
+	return { onSolve: handleCorrect, onWrong: handleWrong, onRetry: handleRetry };
+}
+
+/**
+ * Stops the cleanup of the active view, if any.
+ * @returns {void}
+ */
+function stopCurrentActivity() {
+	controller.current?.cleanup?.();
+	if (controller.current) controller.current.cleanup = null;
+}
+
+/**
+ * Disables all buttons after a correct answer.
  * @returns {void}
  */
 function disableOptions() {
@@ -138,6 +194,7 @@ function showReward(question) {
  */
 function handleCorrect() {
 	const { question, handlers } = controller.current;
+	stopCurrentActivity();
 	disableOptions();
 	showFeedback('Richtig!', 'success');
 	handlers.onCorrect?.(question);
@@ -155,7 +212,7 @@ function handleWrong() {
 }
 
 /**
- * Evaluates an answer click.
+ * Evaluates a multiple-choice answer click.
  * @param {number} index Clicked option index.
  * @returns {void}
  */
@@ -167,6 +224,27 @@ function handleAnswer(index) {
 }
 
 /**
+ * Focuses the first meaningful control of the current view.
+ * @returns {void}
+ */
+function focusFirstControl() {
+	const target = controller.refs.body.querySelector('input, .option, .speedclick__target, .button');
+	target?.focus();
+}
+
+/**
+ * Restarts a speedclick game after a timeout.
+ * @returns {void}
+ */
+function handleRetry() {
+	const { question } = controller.current;
+	controller.refs.feedback.textContent = '';
+	controller.refs.feedback.className = 'dialog__feedback';
+	renderQuestion(question);
+	focusFirstControl();
+}
+
+/**
  * Opens the dialog for a question.
  * @param {import('./api.js').Question} question Question to show.
  * @param {{onCorrect?: Function, onWrong?: Function, onClose?: Function}} handlers Callbacks.
@@ -174,14 +252,14 @@ function handleAnswer(index) {
  */
 function openDialog(question, handlers) {
 	const { refs } = controller;
-	controller.current = { question, handlers };
+	controller.current = { question, handlers, cleanup: null };
 	refs.eyebrow.textContent = `Türchen ${question.day}`;
 	refs.title.textContent = question.question;
 	refs.feedback.textContent = '';
 	refs.feedback.className = 'dialog__feedback';
-	renderOptions(question);
+	renderQuestion(question);
 	controller.dialog.showModal();
-	controller.refs.body.querySelector('.option')?.focus();
+	focusFirstControl();
 }
 
 /**
@@ -189,6 +267,7 @@ function openDialog(question, handlers) {
  * @returns {void}
  */
 function handleClose() {
+	stopCurrentActivity();
 	const handlers = controller.current?.handlers;
 	controller.current = null;
 	controller.refs.body.replaceChildren();
