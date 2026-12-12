@@ -1,3 +1,4 @@
+import { lockScroll, unlockScroll } from './scroll-lock.js';
 import { createSpeedclickQuestion } from './speedclick-question.js';
 import { createTextQuestion } from './text-question.js';
 
@@ -62,6 +63,36 @@ function createOption(text, index) {
 }
 
 /**
+ * Returns the option index reached by a navigation key.
+ * @param {string} key Pressed key.
+ * @param {number} current Current index.
+ * @param {number} total Number of options.
+ * @returns {number} Next index.
+ */
+function getNextIndex(key, current, total) {
+	if (key === 'Home') return 0;
+	if (key === 'End') return total - 1;
+	if (key === 'ArrowDown' || key === 'ArrowRight') return (current + 1) % total;
+	return (current - 1 + total) % total;
+}
+
+/**
+ * Moves focus between answer options with the arrow, Home and End keys.
+ * @param {KeyboardEvent} event Key event.
+ * @param {HTMLDivElement} list Options container.
+ * @returns {void}
+ */
+function handleOptionKeydown(event, list) {
+	const keys = ['ArrowDown', 'ArrowRight', 'ArrowUp', 'ArrowLeft', 'Home', 'End'];
+	if (!keys.includes(event.key)) return;
+	const options = [...list.querySelectorAll('.option')];
+	const current = options.indexOf(document.activeElement);
+	if (current === -1) return;
+	event.preventDefault();
+	options[getNextIndex(event.key, current, options.length)]?.focus();
+}
+
+/**
  * Renders the multiple-choice options.
  * @param {import('./api.js').McQuestion} question Question to render.
  * @returns {void}
@@ -69,6 +100,9 @@ function createOption(text, index) {
 function renderOptions(question) {
 	const list = document.createElement('div');
 	list.className = 'options';
+	list.setAttribute('role', 'group');
+	list.setAttribute('aria-label', 'Antwortmöglichkeiten');
+	list.addEventListener('keydown', (event) => handleOptionKeydown(event, list));
 	question.options.forEach((option, index) => list.append(createOption(option, index)));
 	controller.refs.body.replaceChildren(list);
 }
@@ -260,6 +294,7 @@ function openDialog(question, handlers) {
 	renderQuestion(question);
 	controller.dialog.showModal();
 	focusFirstControl();
+	lockScroll();
 }
 
 /**
@@ -268,6 +303,7 @@ function openDialog(question, handlers) {
  */
 function handleClose() {
 	stopCurrentActivity();
+	unlockScroll();
 	const handlers = controller.current?.handlers;
 	controller.current = null;
 	controller.refs.body.replaceChildren();

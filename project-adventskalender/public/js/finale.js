@@ -1,3 +1,4 @@
+import { lockScroll, unlockScroll } from './scroll-lock.js';
 import { createSnow } from './snow.js';
 
 /** @type {{dialog: HTMLDialogElement, refs: Object, timers: number[], handlers: Object}|null} */
@@ -65,6 +66,7 @@ function openFinale() {
 	state.dialog.showModal();
 	scheduleOrnaments();
 	state.refs.close.focus();
+	lockScroll();
 }
 
 /**
@@ -81,6 +83,7 @@ function wireEvents() {
 	});
 	dialog.addEventListener('close', () => {
 		clearTimers();
+		unlockScroll();
 		handlers.onClose?.();
 	});
 }

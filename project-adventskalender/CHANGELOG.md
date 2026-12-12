@@ -20,3 +20,6 @@
 - Code-Review-Findings aus Epic 2 behoben: stabile Türchen-Reihenfolge ab dem ersten Laden,
   sicherer Fokus nach datumsgesperrten Türchen, validierte Sammelziele und robustere
   Screenreader-Texte.
+- Multiple-Choice-Antworten lassen sich jetzt mit den Pfeiltasten (sowie Home/End) durchgehen.
+- Der Hintergrund scrollt nicht mehr, solange ein Frage- oder Finale-Dialog offen ist; die
+  Scroll-Position wird beim Schließen wiederhergestellt.
