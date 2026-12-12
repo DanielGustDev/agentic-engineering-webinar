@@ -160,7 +160,9 @@ function solveDoor(day) {
 function focusDoor(day) {
 	const clicked = refs.calendar.querySelector(`[data-day="${day}"]`);
 	if (clicked && !clicked.disabled) return clicked.focus();
-	refs.calendar.querySelector('.door--current')?.focus();
+	const current = refs.calendar.querySelector('.door--current');
+	if (current) return current.focus();
+	refs.reset.focus();
 }
 
 /**
