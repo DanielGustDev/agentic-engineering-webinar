@@ -11,3 +11,9 @@
 - Code-Review-Findings behoben: robustere Datenprüfung, Audio-Fallback, korrekte
   README-Befehle und gleichmäßigeres Mischen.
 - Startbefehl `npm run adventskalender` und Tests `npm run test:adventskalender` ergänzt.
+- Epic 2: Datumsmodus mit Nachhol-Logik (`?datelock=1`) ergänzt; Standard bleibt frei spielbar.
+- Text-Aufgaben mit tolerantem Antwortvergleich und Hinweis nach zwei Fehlversuchen hinzugefügt.
+- Zwei Speedclick-Minigames (Schneeflocken sammeln, Symbole in Reihenfolge) mit Countdown,
+  Tastaturbedienung und „Nochmal versuchen" eingebaut.
+- Festliches Finale nach Türchen 24: krummer Baum, leuchtende Kugeln, Schnee und die
+  davonschleichende Grummel-Silhouette mit vollem Sack.
