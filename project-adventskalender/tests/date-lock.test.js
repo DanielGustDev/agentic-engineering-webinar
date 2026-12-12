@@ -8,7 +8,11 @@ import {
 	markSolved,
 } from '../public/js/game-state.js';
 
-/** Solves the given days in order. */
+/**
+ * Solves all doors from 1 through the given day.
+ * @param {number} days Last solved day.
+ * @returns {import('../public/js/game-state.js').GameState} Solved state.
+ */
 function solveThrough(days) {
 	let state = createInitialState(24);
 	for (let day = 1; day <= days; day += 1) state = markSolved(state, day);

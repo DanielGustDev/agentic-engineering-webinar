@@ -181,10 +181,7 @@ function announceProgress(day) {
 	const current = getCurrentDay(state, CONFIG.totalDays);
 	if (current === 0) return setStatus('Alle 24 Türchen sind gelöst! Frohe Weihnachten!');
 	const limit = dateLockEnabled ? getUnlockedDayLimit(new Date()) : CONFIG.totalDays;
-	const message =
-		current > limit
-			? `Türchen ${day} gelöst! Türchen ${current} öffnet am ${current}. Dezember.`
-			: `Türchen ${day} gelöst! Türchen ${current} wartet.`;
+	const message = current > limit ? `Türchen ${day} gelöst!` : `Türchen ${day} gelöst! Türchen ${current} wartet.`;
 	setStatus(message);
 }
 
@@ -253,7 +250,10 @@ function handleReplay() {
 	saveState(state);
 	render();
 	setStatus(`Ein neuer Advent beginnt. ${getStartMessage()}`);
-	requestAnimationFrame(() => focusDoor(1));
+	requestAnimationFrame(() => {
+		focusDoor(1);
+		scrollCurrentIntoView();
+	});
 }
 
 /**
@@ -315,6 +315,10 @@ function handleReset() {
 	saveState(state);
 	render();
 	setStatus(`Der Fortschritt wurde zurückgesetzt. ${getStartMessage()}`);
+	requestAnimationFrame(() => {
+		focusDoor(1);
+		scrollCurrentIntoView();
+	});
 }
 
 /**

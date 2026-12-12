@@ -213,6 +213,7 @@ function startTimer(seconds, view, onTimeout) {
  */
 function showTimeout(view, handlers) {
 	view.timer.textContent = 'Zeit abgelaufen!';
+	view.status.textContent = 'Zeit abgelaufen – versuch es nochmal.';
 	view.board.querySelectorAll('button').forEach((button) => {
 		button.disabled = true;
 	});
@@ -220,7 +221,7 @@ function showTimeout(view, handlers) {
 	retry.type = 'button';
 	retry.addEventListener('click', () => handlers.onRetry?.());
 	view.element.append(retry);
-	handlers.onWrong?.();
+	retry.focus();
 }
 
 /**

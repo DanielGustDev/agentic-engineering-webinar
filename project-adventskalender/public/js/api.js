@@ -111,7 +111,7 @@ export function isValidQuestion(question) {
  */
 export function validateQuestions(questions) {
 	if (!Array.isArray(questions) || questions.length !== CONFIG.totalDays) {
-		throw new Error('Expected exactly 24 questions.');
+		throw new Error(`Expected exactly ${CONFIG.totalDays} questions.`);
 	}
 	const complete = questions.every((question) => isValidQuestion(question));
 	const days = new Set(questions.map((question) => question?.day));

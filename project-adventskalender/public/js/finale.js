@@ -54,7 +54,8 @@ function scheduleOrnaments() {
 	state.refs.ornaments.forEach((ornament, index) => {
 		state.timers.push(setTimeout(() => ornament.classList.add('is-lit'), 500 + index * 320));
 	});
-	state.timers.push(setTimeout(() => state.refs.scene.classList.add('is-complete'), 4200));
+	const completeDelay = 500 + state.refs.ornaments.length * 320;
+	state.timers.push(setTimeout(() => state.refs.scene.classList.add('is-complete'), completeDelay));
 }
 
 /**
