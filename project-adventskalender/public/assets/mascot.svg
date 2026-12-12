@@ -12,9 +12,7 @@
 	<path d="M92 26 C110 30 116 46 106 60 C102 46 96 40 88 38 Z" fill="#b73025" stroke="#142a23" stroke-width="5" stroke-linejoin="round" />
 	<circle cx="107" cy="62" r="8" fill="#fff6e5" stroke="#142a23" stroke-width="4" />
 	<path d="M24 38 C46 24 74 24 96 38 L96 46 C74 32 46 32 24 46 Z" fill="#fff6e5" stroke="#142a23" stroke-width="5" stroke-linejoin="round" />
-	<path d="M20 54 C24 42 42 38 60 38 C78 38 96 42 100 54 C108 64 104 80 94 90 C86 100 74 108 60 108 C46 108 34 100 26 90 C16 80 12 64 20 54 Z" fill="url(#fur)" stroke="#142a23" stroke-width="5" stroke-linejoin="round" />
-	<path d="M21 78 L13 82 L22 85 Z" fill="#7ac142" stroke="#142a23" stroke-width="2.5" stroke-linejoin="round" />
-	<path d="M99 78 L107 82 L98 85 Z" fill="#7ac142" stroke="#142a23" stroke-width="2.5" stroke-linejoin="round" />
+	<path d="M20 54 C24 42 42 38 60 38 C78 38 96 42 100 54 C104 60 106 64 106 68 L112 72 L104 74 L110 80 L101 81 L106 87 L97 88 C92 100 76 108 60 108 C44 108 28 100 23 88 L14 87 L19 81 L10 80 L16 74 L8 72 L14 68 C14 64 16 60 20 54 Z" fill="url(#fur)" stroke="#142a23" stroke-width="5" stroke-linejoin="round" />
 	<path d="M34 60 C42 56 51 57 57 64" fill="none" stroke="#142a23" stroke-width="5" stroke-linecap="round" />
 	<path d="M63 62 C71 54 81 53 87 57" fill="none" stroke="#142a23" stroke-width="5" stroke-linecap="round" />
 	<path d="M37 72 C43 65 53 65 58 72 C53 78 43 78 37 72 Z" fill="#f2c14e" stroke="#142a23" stroke-width="3.5" stroke-linejoin="round" />
