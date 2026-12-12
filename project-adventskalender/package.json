@@ -1,0 +1,10 @@
+{
+	"name": "grummels-adventskalender",
+	"version": "1.0.0",
+	"private": true,
+	"type": "module",
+	"description": "Grummels Adventskalender — 24 Türchen bis Weihnachten",
+	"scripts": {
+		"test": "node --test tests/"
+	}
+}

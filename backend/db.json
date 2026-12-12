@@ -1,1 +1,196 @@
-{}
+{
+	"questions": [
+		{
+			"day": 1,
+			"type": "mc",
+			"question": "Welche Pflanze küsst man sich traditionell darunter?",
+			"options": ["Tanne", "Mistelzweig", "Stechpalme", "Efeu"],
+			"correctIndex": 1,
+			"reward": "🌿 Ein Kuss unter dem Mistelzweig!"
+		},
+		{
+			"day": 2,
+			"type": "mc",
+			"question": "In welchem Film will ein grüner Miesepeter Weihnachten stehlen?",
+			"options": ["Der Polarexpress", "Der Grinch", "Elf", "Kevin – Allein zu Haus"],
+			"correctIndex": 1,
+			"reward": "💚 Selbst Grummel mag diesen Film!"
+		},
+		{
+			"day": 3,
+			"type": "mc",
+			"question": "Wer bringt in Österreich traditionell die Geschenke?",
+			"options": ["Weihnachtsmann", "Christkind", "Nikolo", "Krampus"],
+			"correctIndex": 1,
+			"reward": "🎁 Das Christkind war fleißig!"
+		},
+		{
+			"day": 4,
+			"type": "mc",
+			"question": "Wie heißt Kevins Familie in „Kevin – Allein zu Haus“?",
+			"options": ["McCallister", "McDonald", "Bennett", "Parker"],
+			"correctIndex": 0,
+			"reward": "🏠 Zuhause ist es doch am schönsten!"
+		},
+		{
+			"day": 5,
+			"type": "mc",
+			"question": "Welches Lied wurde 1818 in Oberndorf bei Salzburg uraufgeführt?",
+			"options": ["O Tannenbaum", "Stille Nacht", "Ihr Kinderlein kommet", "Es ist ein Ros entsprungen"],
+			"correctIndex": 1,
+			"reward": "🎶 Eine stille, feine Melodie!"
+		},
+		{
+			"day": 6,
+			"type": "mc",
+			"question": "In „Elf“ reist Buddy nach New York, um wen zu finden?",
+			"options": ["seine Mutter", "seinen Vater", "seinen Bruder", "seinen Hund"],
+			"correctIndex": 1,
+			"reward": "🗽 Buddy wäre stolz auf dich!"
+		},
+		{
+			"day": 7,
+			"type": "mc",
+			"question": "Was ist ein Krampus?",
+			"options": ["Ein Weihnachtsengel", "Der Begleiter des Nikolaus", "Ein Rentier", "Ein Lebkuchen"],
+			"correctIndex": 1,
+			"reward": "👹 Gruselig, aber nur im Spaß!"
+		},
+		{
+			"day": 8,
+			"type": "mc",
+			"question": "Wann feiert man in Österreich den Heiligen Abend?",
+			"options": ["Am 6. Dezember", "Am 24. Dezember", "Am 25. Dezember", "Am 31. Dezember"],
+			"correctIndex": 1,
+			"reward": "🕯️ Ein warmes Licht im Dunkeln!"
+		},
+		{
+			"day": 9,
+			"type": "mc",
+			"question": "In welchem Gebäude spielt „Die Hard“ hauptsächlich?",
+			"options": ["Im Weißen Haus", "In einem Hochhaus", "In einem Flugzeug", "In einem Einkaufszentrum"],
+			"correctIndex": 1,
+			"reward": "🏢 Jetzt ist es offiziell ein Weihnachtsfilm!"
+		},
+		{
+			"day": 10,
+			"type": "mc",
+			"question": "Welches Gebäck ist typisch österreichisch zu Weihnachten?",
+			"options": ["Vanillekipferl", "Croissant", "Brezel", "Muffin"],
+			"correctIndex": 0,
+			"reward": "🍪 Kipferl schmecken nach Advent!"
+		},
+		{
+			"day": 11,
+			"type": "mc",
+			"question": "Wie heißt der Hund des Grinch?",
+			"options": ["Max", "Buddy", "Rex", "Frosty"],
+			"correctIndex": 0,
+			"reward": "🐕 Max wedelt vor Freude!"
+		},
+		{
+			"day": 12,
+			"type": "mc",
+			"question": "Wie viele Kerzen hat ein klassischer Adventkranz?",
+			"options": ["Drei", "Vier", "Fünf", "Sechs"],
+			"correctIndex": 1,
+			"reward": "🕯️ Vier Sonntage bis Weihnachten!"
+		},
+		{
+			"day": 13,
+			"type": "mc",
+			"question": "Wohin fährt der Zug in „Der Polarexpress“?",
+			"options": ["Zum Nordpol", "Nach New York", "Nach London", "Zum Südpol"],
+			"correctIndex": 0,
+			"reward": "🚂 Alle einsteigen!"
+		},
+		{
+			"day": 14,
+			"type": "mc",
+			"question": "Wie heißt der Heilige, der am 6. Dezember kommt?",
+			"options": ["Nikolaus", "Martin", "Stefan", "Josef"],
+			"correctIndex": 0,
+			"reward": "🧦 Hoffentlich war der Stiefel geputzt!"
+		},
+		{
+			"day": 15,
+			"type": "mc",
+			"question": "Welcher Baum wird in „Die Peanuts – Fröhliche Weihnachten“ ausgewählt?",
+			"options": ["Ein großer Tannenbaum", "Ein kleiner krummer Baum", "Ein Kunstbaum", "Eine Palme"],
+			"correctIndex": 1,
+			"reward": "🌲 Klein, krumm und wunderbar!"
+		},
+		{
+			"day": 16,
+			"type": "mc",
+			"question": "Welches Getränk trinkt man auf österreichischen Weihnachtsmärkten klassisch?",
+			"options": ["Eistee", "Glühwein", "Limonade", "Kaffee"],
+			"correctIndex": 1,
+			"reward": "☕ Prost, aber mit Vorsicht!"
+		},
+		{
+			"day": 17,
+			"type": "mc",
+			"question": "Welcher Film handelt von Wesen, die man nicht nach Mitternacht füttern darf?",
+			"options": ["Gremlins", "Elf", "Der Grinch", "Kevin – Allein zu Haus"],
+			"correctIndex": 0,
+			"reward": "🦇 Regel Nummer eins: nie nach Mitternacht!"
+		},
+		{
+			"day": 18,
+			"type": "mc",
+			"question": "Was bedeutet das Wort „Advent“?",
+			"options": ["Ankunft", "Abschied", "Geschenk", "Winter"],
+			"correctIndex": 0,
+			"reward": "⭐ Eine Zeit der Ankunft!"
+		},
+		{
+			"day": 19,
+			"type": "mc",
+			"question": "In welchem Film wird Tim Allen unerwartet zum Weihnachtsmann?",
+			"options": ["Santa Clause – Eine schöne Bescherung", "Der Polarexpress", "Elf", "Die Geister, die ich rief"],
+			"correctIndex": 0,
+			"reward": "🎅 Ho ho ho!"
+		},
+		{
+			"day": 20,
+			"type": "mc",
+			"question": "Welches Gewürz gehört klassisch in Lebkuchen?",
+			"options": ["Zimt", "Paprika", "Kurkuma", "Chili"],
+			"correctIndex": 0,
+			"reward": "🍯 Duft von Zimt und Honig!"
+		},
+		{
+			"day": 21,
+			"type": "mc",
+			"question": "In welchem Film spielt Bill Murray einen mürrischen TV-Moderator?",
+			"options": ["Die Geister, die ich rief", "Kevin – Allein zu Haus", "Elf", "Gremlins"],
+			"correctIndex": 0,
+			"reward": "📺 Ein Hauch von Weihnachtszauber!"
+		},
+		{
+			"day": 22,
+			"type": "mc",
+			"question": "Was putzen Kinder in Österreich für den Nikolo?",
+			"options": ["die Schuhe", "das Fenster", "den Tisch", "das Auto"],
+			"correctIndex": 0,
+			"reward": "👞 Frisch geputzte Schuhe!"
+		},
+		{
+			"day": 23,
+			"type": "mc",
+			"question": "Welches Tier zieht den Schlitten des Weihnachtsmanns?",
+			"options": ["Pferde", "Rentiere", "Hunde", "Hasen"],
+			"correctIndex": 1,
+			"reward": "🦌 Rudolph leuchtet den Weg!"
+		},
+		{
+			"day": 24,
+			"type": "mc",
+			"question": "In welchem österreichischen Bundesland liegt Oberndorf, die Wiege von „Stille Nacht“?",
+			"options": ["Tirol", "Salzburg", "Kärnten", "Wien"],
+			"correctIndex": 1,
+			"reward": "🌟 Du hast alle 24 Türchen geöffnet!"
+		}
+	]
+}
