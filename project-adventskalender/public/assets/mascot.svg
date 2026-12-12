@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-labelledby="mascot-title">
+	<title id="mascot-title">Grummel, ein grünes, mürrisches Weihnachtsmaskottchen mit roter Zipfelmütze</title>
+	<defs>
+		<linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#9ed95e" />
+			<stop offset="1" stop-color="#5da83a" />
+		</linearGradient>
+	</defs>
+	<path d="M22 60 C8 56 4 44 10 36 C20 38 27 46 30 52 Z" fill="#7ac142" stroke="#142a23" stroke-width="5" stroke-linejoin="round" />
+	<path d="M98 60 C112 56 116 44 110 36 C100 38 93 46 90 52 Z" fill="#7ac142" stroke="#142a23" stroke-width="5" stroke-linejoin="round" />
+	<path d="M28 38 C44 12 76 10 96 34 L88 44 C72 26 48 26 34 44 Z" fill="#cf3f31" stroke="#142a23" stroke-width="5" stroke-linejoin="round" />
+	<path d="M92 30 C108 34 112 48 104 60 C100 48 94 44 88 42 Z" fill="#cf3f31" stroke="#142a23" stroke-width="5" stroke-linejoin="round" />
+	<circle cx="105" cy="62" r="8" fill="#fff6e5" stroke="#142a23" stroke-width="4" />
+	<path d="M26 40 C48 28 72 28 94 40 L94 48 C72 36 48 36 26 48 Z" fill="#fff6e5" stroke="#142a23" stroke-width="5" stroke-linejoin="round" />
+	<path d="M22 58 C20 46 38 42 60 42 C82 42 100 46 98 58 C108 66 102 84 94 92 C84 102 36 102 26 92 C18 84 12 66 22 58 Z" fill="url(#fur)" stroke="#142a23" stroke-width="5" stroke-linejoin="round" />
+	<path d="M36 64 C42 58 50 57 56 62" fill="none" stroke="#142a23" stroke-width="5" stroke-linecap="round" />
+	<path d="M64 62 C70 57 78 58 84 64" fill="none" stroke="#142a23" stroke-width="5" stroke-linecap="round" />
+	<ellipse cx="48" cy="73" rx="7" ry="8" fill="#fff6e5" stroke="#142a23" stroke-width="4" />
+	<ellipse cx="72" cy="73" rx="7" ry="8" fill="#fff6e5" stroke="#142a23" stroke-width="4" />
+	<circle cx="50" cy="74" r="3" fill="#142a23" />
+	<circle cx="70" cy="74" r="3" fill="#142a23" />
+	<ellipse cx="60" cy="88" rx="18" ry="13" fill="#8ccf4e" stroke="#142a23" stroke-width="3" />
+	<path d="M56 82 C58 79 62 79 64 82 C62 86 58 86 56 82 Z" fill="#3e7d3a" stroke="#142a23" stroke-width="2.5" />
+	<path d="M44 92 C52 99 68 99 76 91" fill="none" stroke="#142a23" stroke-width="5" stroke-linecap="round" />
+	<path d="M66 95 L69 101 L72 95 Z" fill="#fff6e5" stroke="#142a23" stroke-width="2.5" stroke-linejoin="round" />
+</svg>

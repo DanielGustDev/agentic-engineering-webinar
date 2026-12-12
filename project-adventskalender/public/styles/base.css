@@ -1,0 +1,104 @@
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+:root {
+	--ink: #10231f;
+	--night: #0b1f2a;
+	--night-2: #123a33;
+	--green: #7ac142;
+	--green-deep: #3e7d3a;
+	--red: #c93a2a;
+	--red-deep: #8e241b;
+	--gold: #f2c14e;
+	--cream: #fff6e5;
+	--muted: #a9c3b6;
+	--shadow: 0 10px 0 rgba(0, 0, 0, 0.28);
+	--radius: 18px;
+}
+
+html {
+	color-scheme: dark;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	line-height: 1.5;
+	color: var(--cream);
+	background:
+		radial-gradient(circle at 15% 0%, rgba(122, 193, 66, 0.18), transparent 45%),
+		radial-gradient(circle at 85% 10%, rgba(242, 193, 78, 0.12), transparent 40%),
+		linear-gradient(180deg, var(--night) 0%, var(--night-2) 55%, #0e2c27 100%);
+	background-attachment: fixed;
+	overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+button,
+input {
+	font: inherit;
+}
+
+code {
+	padding: 0.1em 0.35em;
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.14);
+	font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+	font-size: 0.9em;
+}
+
+:focus-visible {
+	outline: 3px solid var(--gold);
+	outline-offset: 3px;
+}
+
+.skip-link {
+	position: absolute;
+	top: -100px;
+	left: 16px;
+	z-index: 10;
+	padding: 10px 16px;
+	border: 3px solid var(--ink);
+	border-radius: 12px;
+	background: var(--cream);
+	color: var(--ink);
+	font-weight: 800;
+	text-decoration: none;
+	transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+	top: 16px;
+}
+
+.snow {
+	position: fixed;
+	inset: 0;
+	z-index: 0;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+.snowflake {
+	position: absolute;
+	top: -10vh;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.85);
+	animation-name: snowfall;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+}
+
+.is-hidden {
+	display: none !important;
+}

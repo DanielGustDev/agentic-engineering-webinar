@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Grummels Adventskalender — 24 Türchen bis Weihnachten</title>
+		<meta
+			name="description"
+			content="Ein digitaler Adventskalender mit 24 Türchen, weihnachtlichen Aufgaben und einer Portion Grummel."
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito+Sans:wght@400;600;700&display=swap"
+			rel="stylesheet"
+		/>
+		<link rel="stylesheet" href="styles/base.css" />
+		<link rel="stylesheet" href="styles/layout.css" />
+		<link rel="stylesheet" href="styles/components.css" />
+		<link rel="stylesheet" href="styles/animations.css" />
+	</head>
+	<body>
+		<a class="skip-link" href="#calendar">Zum Kalender springen</a>
+		<div class="snow" id="snow" aria-hidden="true"></div>
+
+		<div class="page">
+			<header class="site-header">
+				<img class="mascot mascot--small" src="assets/mascot.svg" alt="" width="72" height="72" />
+				<div class="title-group">
+					<p class="eyebrow">24 Türchen bis Weihnachten</p>
+					<h1>Grummels Adventskalender</h1>
+				</div>
+				<button
+					class="icon-button"
+					id="sound-toggle"
+					type="button"
+					aria-pressed="true"
+					aria-label="Sound ausschalten"
+				>
+					<span id="sound-icon" aria-hidden="true">🔊</span>
+				</button>
+			</header>
+
+			<main>
+				<p class="instructions">Öffne das nächste Türchen und löse die Aufgabe.</p>
+
+				<div class="progress">
+					<div
+						class="progress__track"
+						id="progress-track"
+						role="progressbar"
+						aria-valuemin="0"
+						aria-valuemax="24"
+						aria-valuenow="0"
+						aria-label="Gelöste Türchen"
+					>
+						<span class="progress__fill" id="progress-fill"></span>
+					</div>
+					<p class="progress__text" id="progress-text">0 / 24 gelöst</p>
+				</div>
+
+				<p class="status" id="status" role="status" aria-live="polite"></p>
+
+				<p class="loading" id="loading">Die Türchen werden vorbereitet …</p>
+
+				<section
+					class="calendar is-hidden"
+					id="calendar"
+					tabindex="-1"
+					aria-label="Adventskalender mit 24 Türchen"
+				></section>
+
+				<section class="error-screen is-hidden" id="error-screen">
+					<img class="mascot mascot--large" src="assets/mascot.svg" alt="Grummel schaut besorgt" />
+					<h2>Die Aufgaben konnten nicht geladen werden.</h2>
+					<p>
+						Läuft der Server? Starte ihn mit <code>npm run adventskalender</code> und versuche es
+						noch einmal.
+					</p>
+					<button class="button button--primary" id="retry-button" type="button">
+						Erneut versuchen
+					</button>
+				</section>
+			</main>
+
+			<footer class="site-footer">
+				<button class="button button--ghost" id="reset-button" type="button">
+					Fortschritt zurücksetzen
+				</button>
+			</footer>
+		</div>
+
+		<dialog class="dialog" id="question-dialog" aria-labelledby="dialog-title">
+			<div class="dialog__inner">
+				<button class="dialog__close" id="dialog-close" type="button" aria-label="Dialog schließen">
+					×
+				</button>
+				<header class="dialog__header">
+					<img class="mascot mascot--tiny" src="assets/mascot.svg" alt="" width="48" height="48" />
+					<div>
+						<p class="dialog__eyebrow" id="dialog-eyebrow">Türchen</p>
+						<h2 class="dialog__title" id="dialog-title" tabindex="-1"></h2>
+					</div>
+				</header>
+				<div class="dialog__body" id="dialog-body"></div>
+				<p class="dialog__feedback" id="dialog-feedback" role="status" aria-live="polite"></p>
+			</div>
+		</dialog>
+
+		<script type="module" src="js/app.js"></script>
+	</body>
+</html>
