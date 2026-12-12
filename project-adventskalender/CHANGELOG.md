@@ -15,8 +15,8 @@
 - Text-Aufgaben mit tolerantem Antwortvergleich und Hinweis nach zwei Fehlversuchen hinzugefügt.
 - Zwei Speedclick-Minigames (Schneeflocken sammeln, Symbole in Reihenfolge) mit Countdown,
   Tastaturbedienung und „Nochmal versuchen" eingebaut.
-- Festliches Finale nach Türchen 24: krummer Baum, leuchtende Kugeln, Schnee und die
-  davonschleichende Grummel-Silhouette mit vollem Sack.
+- Festliches Finale nach Türchen 24: krummer Nadelbaum, leuchtende Kugeln, Schnee und Grummel
+  im roten Weihnachtsmann-Look, der mit dem Sack über der Schulter davonschleicht.
 - Code-Review-Findings aus Epic 2 behoben: stabile Türchen-Reihenfolge ab dem ersten Laden,
   sicherer Fokus nach datumsgesperrten Türchen, validierte Sammelziele und robustere
   Screenreader-Texte.
