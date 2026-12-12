@@ -270,6 +270,8 @@ function wireControls() {
 async function init() {
 	createSnow(refs.snow);
 	state = normalizeState(loadState(), CONFIG.totalDays);
+	updateSoundButton();
+	updateProgress();
 	wireControls();
 	await loadQuestions();
 }

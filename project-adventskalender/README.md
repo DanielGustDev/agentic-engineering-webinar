@@ -5,6 +5,8 @@ Multiple-Choice-Aufgabe; gelöste Türchen schalten das nächste frei.
 
 ## Starten
 
+Alle Befehle im **Repo-Root** ausführen (eine Ebene über diesem Ordner):
+
 ```bash
 npm install
 npm run adventskalender
@@ -25,4 +27,4 @@ npm run test:adventskalender
 - `tests/` — Node-Tests für Spiellogik und Shuffle
 - `specs/` — gehärtete Specs aus dem Grilling
 - `docs/adr/` — Architektur-Entscheidungen
-- `../../backend/db.json` — Aufgaben-Daten für json-server
+- `../backend/db.json` — Aufgaben-Daten für json-server

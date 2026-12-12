@@ -149,7 +149,6 @@ function handleCorrect() {
  * @returns {void}
  */
 function handleWrong() {
-	controller.current.attempts += 1;
 	showFeedback('Das war leider nicht richtig. Probier es noch einmal!', 'error');
 	shakeBody();
 	controller.current.handlers.onWrong?.();
@@ -175,7 +174,7 @@ function handleAnswer(index) {
  */
 function openDialog(question, handlers) {
 	const { refs } = controller;
-	controller.current = { question, handlers, attempts: 0 };
+	controller.current = { question, handlers };
 	refs.eyebrow.textContent = `Türchen ${question.day}`;
 	refs.title.textContent = question.question;
 	refs.feedback.textContent = '';

@@ -5,8 +5,13 @@
  */
 function randomInt(max) {
 	const buffer = new Uint32Array(1);
-	crypto.getRandomValues(buffer);
-	return buffer[0] % max;
+	const limit = Math.floor(0x100000000 / max) * max;
+	let value = limit;
+	while (value >= limit) {
+		crypto.getRandomValues(buffer);
+		value = buffer[0];
+	}
+	return value % max;
 }
 
 /**

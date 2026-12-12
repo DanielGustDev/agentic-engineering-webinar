@@ -2,29 +2,34 @@
 let context = null;
 
 /**
- * Returns (and resumes) the shared audio context.
- * @returns {AudioContext} Audio context.
+ * Returns (and resumes) the shared audio context, or null when Web Audio is unavailable.
+ * @returns {AudioContext|null} Audio context or null.
  */
 function getContext() {
-	if (!context) {
-		const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-		context = new AudioContextClass();
+	try {
+		if (!context) {
+			const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+			if (!AudioContextClass) return null;
+			context = new AudioContextClass();
+		}
+		if (context.state === 'suspended') context.resume().catch(() => {});
+		return context;
+	} catch {
+		return null;
 	}
-	if (context.state === 'suspended') context.resume();
-	return context;
 }
 
 /**
- * Plays a short synthesised tone.
+ * Starts one synthesised tone on the given context.
+ * @param {AudioContext} audio Audio context.
  * @param {number} frequency Frequency in Hz.
  * @param {number} duration Duration in seconds.
- * @param {OscillatorType} [type='sine'] Wave form.
- * @param {number} [volume=0.05] Peak volume.
- * @param {number} [delay=0] Start delay in seconds.
+ * @param {OscillatorType} type Wave form.
+ * @param {number} volume Peak volume.
+ * @param {number} delay Start delay in seconds.
  * @returns {void}
  */
-function playTone(frequency, duration, type = 'sine', volume = 0.05, delay = 0) {
-	const audio = getContext();
+function startTone(audio, frequency, duration, type, volume, delay) {
 	const oscillator = audio.createOscillator();
 	const gain = audio.createGain();
 	const start = audio.currentTime + delay;
@@ -35,6 +40,25 @@ function playTone(frequency, duration, type = 'sine', volume = 0.05, delay = 0) 
 	oscillator.connect(gain).connect(audio.destination);
 	oscillator.start(start);
 	oscillator.stop(start + duration);
+}
+
+/**
+ * Plays a short synthesised tone, silently ignoring audio failures.
+ * @param {number} frequency Frequency in Hz.
+ * @param {number} duration Duration in seconds.
+ * @param {OscillatorType} [type='sine'] Wave form.
+ * @param {number} [volume=0.05] Peak volume.
+ * @param {number} [delay=0] Start delay in seconds.
+ * @returns {void}
+ */
+function playTone(frequency, duration, type = 'sine', volume = 0.05, delay = 0) {
+	const audio = getContext();
+	if (!audio) return;
+	try {
+		startTone(audio, frequency, duration, type, volume, delay);
+	} catch {
+		/* Audio is optional: never break gameplay. */
+	}
 }
 
 /**

@@ -16,8 +16,8 @@ import { CONFIG } from './config.js';
  * @returns {boolean} True when options and correctIndex are valid.
  */
 function hasValidOptions(question) {
+	if (!Array.isArray(question.options)) return false;
 	const optionsValid =
-		Array.isArray(question.options) &&
 		question.options.length >= 2 &&
 		question.options.every((option) => typeof option === 'string');
 	const indexValid =
@@ -54,9 +54,9 @@ export function validateQuestions(questions) {
 	if (!Array.isArray(questions) || questions.length !== CONFIG.totalDays) {
 		throw new Error('Expected exactly 24 questions.');
 	}
-	const days = new Set(questions.map((question) => question.day));
-	const complete = days.size === CONFIG.totalDays && questions.every(isValidQuestion);
-	if (!complete) throw new Error('Question data is invalid.');
+	const complete = questions.every((question) => isValidQuestion(question));
+	const days = new Set(questions.map((question) => question?.day));
+	if (!complete || days.size !== CONFIG.totalDays) throw new Error('Question data is invalid.');
 	return questions;
 }
 
