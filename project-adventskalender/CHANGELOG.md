@@ -6,4 +6,7 @@
   Multiple-Choice-Aufgaben, Belohnungen und gespeichertem Fortschritt hinzugefügt.
 - Unregelmäßiges Kachel-Raster, verspielt-cartooniges Design, eigenes Maskottchen,
   Schneefall und dezente Soundeffekte integriert.
+- Grummel überarbeitet: grimmiger Blick, halb geschlossene Augen und ein fieses Grinsen.
+- Code-Review-Findings behoben: robustere Datenprüfung, Audio-Fallback, korrekte
+  README-Befehle und gleichmäßigeres Mischen.
 - Startbefehl `npm run adventskalender` und Tests `npm run test:adventskalender` ergänzt.
